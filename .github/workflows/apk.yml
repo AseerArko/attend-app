@@ -12,6 +12,8 @@ jobs:
       - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore # same signing key every build, so updates install over the old app and keep your data
       - run: npm install && npx cap add android
       - run: sed -i 's#</manifest>#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/></manifest>#' android/app/src/main/AndroidManifest.xml
+      - run: sed -i 's/versionCode 1/versionCode ${{ github.run_number }}/' android/app/build.gradle
+      - run: sed -i "s/__BUILD__/${{ github.run_number }}/" www/index.html
       - run: npx cap sync android && cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with: {name: attend-apk, path: android/app/build/outputs/apk/debug/app-debug.apk}

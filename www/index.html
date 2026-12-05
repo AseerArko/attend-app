@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Attend</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Attend</title><link rel=manifest href=manifest.json><meta name=theme-color content="#e5202e"><meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Attend><link rel=apple-touch-icon href=icon-180.png>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--card:#fff;--c2:#f5f5f6;--tx:#0b0b0c;--mu:#75757d;--ac:#e5202e;--on:#fff;--line:#e7e7ea;--ok:#16a34a;--bad:#e5202e;--warn:#d97706}
 @media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#000;--card:#0e0e0f;--c2:#19191b;--tx:#f5f5f5;--mu:#8c8c94;--ac:#ff7a1a;--on:#000;--line:#26262a;--ok:#4ade80;--bad:#ff5252;--warn:#facc15}}
@@ -35,7 +35,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .cal u{text-decoration:none;text-align:center;padding:5px 0;border-radius:7px;color:var(--line)}.cal u.has{color:var(--tx);border:1px dashed var(--mu)}
 .cal u.has[class*=s-A],.cal u.has[class*=s-X],.cal u.has[class*=s-C],.cal u.has[class*=s-R]{background:color-mix(in srgb,var(--s) 30%,transparent);border:0}
 label{display:block;margin:12px 0 4px;color:var(--mu);font-size:12px}
-select,input[type=text],input[type=time],input[type=number]{width:100%;background:var(--c2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+select,input[type=text],input[type=time],input[type=number]{width:100%;background:var(--c2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
 input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px;accent-color:var(--ac)}.ln input{width:80px;padding:8px}.two{display:flex;gap:8px}
 button.pri{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:700;color:var(--on);background:var(--ac)}
 button.gh{width:100%;margin-top:8px;padding:12px;border:0;border-radius:14px;background:none;color:var(--mu);font-size:15px}
@@ -48,7 +48,10 @@ button.gh{width:100%;margin-top:8px;padding:12px;border:0;border-radius:14px;bac
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:5}
 nav button{flex:1;max-width:100px;background:none;border:0;color:var(--mu);font-size:11px;padding:6px;font-weight:600}nav button b{display:block;font-size:20px;filter:grayscale(1)}nav button.on{color:var(--ac)}nav button.on b{filter:none}
 .fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;border:0;font-size:30px;color:var(--on);background:var(--ac);z-index:6}
-</style></head><body><div id=app></div>
+textarea{width:100%;background:var(--c2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;margin-top:8px}hr{border:0;border-top:1px solid var(--line);margin:20px 0 0}
+.k.drag{touch-action:none;cursor:grab;outline:2px dashed var(--ac);outline-offset:-2px}.e.tgt{background:color-mix(in srgb,var(--ac) 45%,var(--bg))}
+.cal u.dim{opacity:.2}.cal u.hl{outline:2px solid var(--ac)}.ln.on span,.ln.on b{color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chp{display:inline-flex;align-items:center;gap:8px;background:var(--c2);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}.chp.on{background:var(--ac);color:var(--on)}.chp u{text-decoration:none;opacity:.6}</style></head><body><div id=app></div>
 <script>
 const $=s=>document.querySelector(s),iso=d=>d.toLocaleDateString('sv'),D=s=>new Date(s+'T00:00'),
 add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},dow=s=>D(s).getDay();
@@ -62,7 +65,9 @@ const R={A:'0 3 1 4241|4247 - c;0 4 1 4227|4233 TR|AH;0 6 1 4205|4215 MJI|JPP;0 
 B:'0 3 1 4241|4247 - c;0 4 1 4227|4233 TR|AH;0 6 1 4205|4215 MJI|JPP;1 2 1 4217 MI;1 3 1 4205|4215 MMH|KKH;1 5 1 4203 SUY;1 6 1 4227|4233 - c;2 3 1 4241|4247 AB|MKH;2 4 3 4216 MMH+JPP;2 7 3 4000 -;3 2 1 4217 NHS;3 3 1 4203 RI2;3 4 1 4241|4247 MNM|SUY;3 5 1 4227|4233 MRK|MH;3 6 1 4205|4215 - c;3 7 3 4200 MMH+JPP;4 2 1 4203 - c;4 3 1 4217 - c;4 4 3 4206 MJI+TRD;4 7 3 4204 RI2+AIF'};
 const ST=['08:00','08:50','09:40','10:40','11:30','12:20','14:30','15:20','16:10'],EN=['08:50','09:40','10:30','11:30','12:20','13:10','15:20','16:10','17:00'];
 let S=JSON.parse(localStorage.att||'null')||{ok:0,sec:'A',opt:['4205','4227','4241'],pat:{},start:'2026-11-30',weeks:14,tui:0,n:14,tl:[],rec:{},ex:[],mode:{}};
-const INF={};let inf=null,tab=0,sh=null,ed=0,vd=iso(new Date()),open_={};
+const BUILD='__BUILD__';
+const INF={};if(S.rt&&S.rtv!=2)S.rt=null; // drop edits made by the first (buggy) version
+let inf=null,em=0,rs=0,ft={},tab=0,sh=null,ed=0,vd=iso(new Date()),open_={};
 const dk=()=>S.theme?S.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches,ap=()=>{if(S.theme)document.documentElement.dataset.t=S.theme},tg=()=>{S.theme=dk()?'light':'dark';ap();save();render()};
 const save=()=>{localStorage.att=JSON.stringify(S);notif()};
 const taken=()=>['4000','4200','4203','4204','4217',...S.opt,String(+S.opt[0]+1)];
@@ -70,8 +75,8 @@ const wk=s=>Math.floor(Math.round((D(s)-D(add(S.start,-dow(S.start))))/864e5)/7)
 const fd=s=>s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4),pd=s=>{const m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s.trim());if(!m)return null;const i=`${m[3]}-${m[2]}-${m[1]}`;return iso(D(i))==i?i:null},wd=d=>D(d).toLocaleDateString('en',{weekday:'long'}),
 di=(id,v)=>`<input type=text inputmode=numeric id=${id} placeholder="dd/mm/yyyy" maxlength=10 value="${fd(v)}" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,8).replace(/(\\d\\d)(\\d)/,'$1/$2').replace(/(\\d\\d\\/\\d\\d)(\\d)/,'$1/$2')">`;
 const live=(c,n)=>{const m=S.pat[c]||'odd',h=Math.ceil(S.weeks/2);return C[c][1]>.75||m=='all'||(m=='odd'?n%2==1:m=='even'?n%2==0:m=='first'?n<=h:n>h)};
-const slots=()=>R[S.sec].split(';').map(s=>{const[d,p,l,cs,w,cb]=s.split(' '),a=cs.split('|'),i=a.findIndex(x=>taken().includes(x));return i<0?0:{d:+d,p:+p,l:+l,c:a[i],w:a.length>1?w.split('|').find(t=>C[a[i]][2].includes(t)):w,cb:cb=='c'}}).filter(Boolean);
-const planned=(d,tpl)=>{const n=wk(d);return(d<S.start&&!tpl)||n>S.weeks||n<1?[]:slots().filter(s=>s.d==dow(d)&&live(s.c,n)).map(s=>({id:d+'_'+s.p+'_'+s.c,date:d,p:s.p,l:s.l,c:s.c,k:s.l>1?'l':'c',w:s.w,cb:s.cb}))};
+const slots=()=>S.rt?S.rt.map((s,i)=>({...s,i})):R[S.sec].split(';').map(s=>{const[d,p,l,cs,w,cb]=s.split(' '),a=cs.split('|'),i=a.findIndex(x=>taken().includes(x));return i<0?0:{d:+d,p:+p,l:+l,c:a[i],w:a.length>1?w.split('|').find(t=>C[a[i]][2].includes(t)):w,cb:cb=='c'}}).filter(Boolean);
+const planned=(d,tpl)=>{const n=wk(d);return(d<S.start&&!tpl)||n>S.weeks||n<1?[]:slots().filter(s=>s.d==dow(d)&&live(s.c,n)&&(!s.from||d>=s.from)&&(!s.to||d<s.to)).map(s=>({id:d+'_'+s.p+'_'+s.c,date:d,p:s.p,l:s.l,c:s.c,k:s.l>1?'l':'c',w:s.w,cb:s.cb,sk:s.i}))};
 const items=(d,tpl)=>[...planned(d,tpl),...S.ex.filter(e=>e.date==d)].sort((a,b)=>a.p-b.p);
 const all=()=>{const ws=add(S.start,-dow(S.start)),o=[];for(let i=0;i<S.weeks*7;i++)o.push(...planned(add(ws,i)));return[...o,...S.ex]};
 const find=id=>all().find(x=>x.id==id);
@@ -85,30 +90,34 @@ const SL={A:'Attended',X:'Absent',C:'Cancelled',R:'Rescheduled'},rw=p=>p<4?p+1:p
 const chip=x=>{const s=S.rec[x.id]?.s;return`<span class="chip s-${s||''}">${s?SL[s]+(s=='R'&&!S.rec[x.id].to?' · pending':''):'Mark'}</span>`};
 const row=x=>`<div class="card cls top s-${S.rec[x.id]?.s||''}" onclick="op('${x.id}')"><div><b>${x.c} · ${C[x.c][0]}</b><small>P${x.p} · ${tm(x)} · ${LBL[x.k]}</small></div>${chip(x)}</div>`;
 // timetable: days down, periods across; pk=1 → picking mode (empty cells tappable, classes ghosted)
-function tt(ws,pk){const t=iso(new Date()),now=new Date().toTimeString().slice(0,5),q=pk&&sh.q,DN=['Sun','Mon','Tue','Wed','Thu'],cc=p=>p<4?p+1:p<7?p+2:p+3;
+function tt(ws,pk){const t=iso(new Date()),now=new Date().toTimeString().slice(0,5),q=pk&&sh.q,E=em&&!pk,DN=['Sun','Mon','Tue','Wed','Thu'],cc=p=>p<4?p+1:p<7?p+2:p+3;
 let h='<div class=tt>';
 for(let p=1;p<=9;p++)h+=`<div class="ph ${!pk&&now>=ST[p-1]&&now<EN[p-1]?'nowc':''}" style="grid-area:1/${cc(p)}">P${p}<small>${ST[p-1]}</small></div>`;
 h+='<div class=bk style="grid-area:1/5/7/6">Break</div><div class=bk style="grid-area:1/9/7/10">Lunch</div>';
 for(let i=0;i<5;i++){const d=add(ws,i),r=i+2,its=items(d,1),occ=new Set,past=!pk&&d<t;its.forEach(x=>{for(let p=x.p;p<x.p+x.l;p++)occ.add(p)});
 h+=`<div class="dr ${d==t?'td':''}" style="grid-area:${r}/1/${r+1}/-1"></div><div class="dl ${d==t?'td':''} ${past?'past':''}" style="grid-area:${r}/1">${DN[i]}<small>${+d.slice(8)}</small></div>`;
-for(let p=1;p<=9;p++)if(pk||!occ.has(p))h+=`<div class="e ${q&&q.d==d&&p>=q.a&&p<=q.b?'sel':''}" style="grid-area:${r}/${cc(p)}" ${pk?`onclick="pcell('${d}',${p})"`:''}></div>`;
-its.forEach(x=>{const e=x.p+x.l-1,pst=past||(!pk&&d==t&&now>=EN[e-1]);INF[x.id]=x;h+=`<div class="k s-${S.rec[x.id]?.s||''} ${pst?'past':''} ${pk?'ghost':''} ${inf==x.id?'pick':''} ${!pk&&d==t&&now>=ST[x.p-1]&&now<EN[e-1]?'now':''}" style="grid-area:${r}/${cc(x.p)}/${r+1}/${cc(e)+1}" onclick="inf=inf=='${x.id}'?null:'${x.id}';render()">${SN[x.c]}<small>${x.k!='c'&&x.c!='4000'?LBL[x.k]:''}${x.cs?' '+x.cs:''}</small></div>`})}
+for(let p=1;p<=9;p++)if(pk||E||!occ.has(p))h+=`<div class="e ${q&&q.d==d&&p>=q.a&&p<=q.b?'sel':''}" data-d="${d}" data-p="${p}" style="grid-area:${r}/${cc(p)}" ${pk?`onclick="pcell('${d}',${p})"`:''}></div>`;
+its.forEach(x=>{const e=x.p+x.l-1,pst=past||(!pk&&d==t&&now>=EN[e-1]),dr=E&&x.sk!=null;INF[x.id]=x;h+=`<div class="k s-${S.rec[x.id]?.s||''} ${pst?'past':''} ${pk?'ghost':''} ${dr?'drag':''} ${inf==x.id?'pick':''} ${!pk&&d==t&&now>=ST[x.p-1]&&now<EN[e-1]?'now':''}" ${dr?`data-sk=${x.sk} data-l=${x.l} data-p=${x.p} data-date=${d}`:''} style="grid-area:${r}/${cc(x.p)}/${r+1}/${cc(e)+1}" ${E||pk?'':`onclick="inf=inf=='${x.id}'?null:'${x.id}';render()"`}>${SN[x.c]}<small>${x.k!='c'&&x.c!='4000'?LBL[x.k]:''}${x.cs?' '+x.cs:''}</small></div>`})}
 return h+'</div>'}
 const who=x=>x.cb?'Combined':x.w&&x.w!='-'?x.w.split('+').map(a=>T[a]||a).join(' & '):/^[er]/.test(x.id)?'Extra session':'Not listed in routine';
-const panel=x=>`<div class=card><div class=top><div><b>${C[x.c][0]}</b><small>${wd(x.date)} · ${tm(x)}</small></div>${find(x.id)?`<span class=chip onclick="op('${x.id}')">Mark</span>`:''}</div><div class=ln><span class=mu>${x.cb?'Class type':'Taken by'}</span><b style="text-align:right">${who(x)}</b></div></div>`;
+const panel=(x,nm)=>`<div class=card><div class=top><div><b>${C[x.c][0]}</b><small>${wd(x.date)} · ${tm(x)}</small></div>${!nm&&find(x.id)?`<span class=chip onclick="op('${x.id}')">Mark</span>`:''}</div><div class=ln><span class=mu>${x.cb?'Class type':'Taken by'}</span><b style="text-align:right">${who(x)}</b></div></div>`;
+const withCfg=(c,f)=>{const b=[S.sec,S.opt,S.rt,S.ex,S.rec];[S.sec,S.opt,S.rt,S.ex,S.rec]=[c.sec,c.opt,null,[],{}];try{return f()}finally{[S.sec,S.opt,S.rt,S.ex,S.rec]=b}};
+const tgE=()=>{em=!em;if(em&&!S.rt){S.rt=slots().map(({i,...s})=>s);S.rtv=2}inf=null;rs=0;save();render()},peek=()=>{sh={peek:1,sec:S.sec,opt:[...S.opt]};inf=null;em=0;render()},rst=()=>{if(rs){S.rt=null;em=0;rs=0;save()}else rs=1;render()};
 function home(){const t=iso(new Date()),it=items(vd),n=wk(vd);
 return`<header><div><small>${vd==t?'Today':'Viewing'} · ${fd(vd)}${n>0&&n<=S.weeks?' · Week '+n+'/'+S.weeks:''}</small><h1>${wd(vd)}</h1></div><div style="display:flex;gap:8px"><button class=ic onclick=tg()>${dk()?"☀️":"🌙"}</button><button class=ic onclick="ed=1;render()">⚙️</button></div></header>
-<div class=nv><button onclick="vd=add(vd,-1);render()">‹</button><button onclick="vd=iso(new Date());render()">Today</button><button onclick="vd=add(vd,1);render()">›</button></div>${tt(add(t,-dow(t)))}${INF[inf]?panel(INF[inf]):'<small style="text-align:center;margin-top:8px">Tap a class for details</small>'}
+<div class=nv><button onclick="vd=add(vd,-1);render()">‹</button><button onclick="vd=iso(new Date());render()">Today</button><button onclick="vd=add(vd,1);render()">›</button></div>${tt(add(t,-dow(t)))}${em?'<small style="text-align:center;margin-top:8px">Drag a class onto a free slot. Applies to this week and later.</small>':INF[inf]?panel(INF[inf]):'<small style="text-align:center;margin-top:8px">Tap a class for details</small>'}
+<div class=nv style="margin-top:8px"><button onclick=tgE()>${em?'✓ Done':'✏️ Edit routine'}</button><button onclick=peek()>👥 Compare</button></div>${em?`<button class=gh onclick=rst()>${rs?'Tap again to confirm reset':'Reset to original routine'}</button>`:''}
 <h3>Schedule</h3>${it.map(row).join('')||'<p class=mu>🎉 Nothing scheduled.</p>'}
 ${vd==t?'<h3>Tomorrow</h3>'+(items(add(t,1)).map(row).join('')||'<p class=mu>Nothing scheduled.</p>'):''}`}
-function cal(c){const ws=add(S.start,-dow(S.start)),xs=all().filter(x=>x.c==c);let h='<div class=cal><span></span>'+['Sun','Mon','Tue','Wed','Thu'].map(d=>`<span>${d}</span>`).join('');
-for(let w=0;w<S.weeks;w++){h+=`<span>W${w+1}</span>`;for(let i=0;i<5;i++){const d=add(ws,w*7+i),m=xs.filter(x=>x.date==d),s=m.map(x=>S.rec[x.id]?.s).filter(Boolean).pop();h+=`<u class="${m.length?'has':''} s-${s||''}">${+d.slice(8)}</u>`}}return h+'</div>'}
+function cal(c,t){const ws=add(S.start,-dow(S.start)),xs=all().filter(x=>x.c==c);let h='<div class=cal><span></span>'+['Sun','Mon','Tue','Wed','Thu'].map(d=>`<span>${d}</span>`).join('');
+for(let w=0;w<S.weeks;w++){h+=`<span>W${w+1}</span>`;for(let i=0;i<5;i++){const d=add(ws,w*7+i),m=xs.filter(x=>x.date==d),mt=t?m.filter(x=>S.rec[x.id]?.t==t):m,s=mt.map(x=>S.rec[x.id]?.s).filter(Boolean).pop();h+=`<u class="${m.length?'has':''} ${t&&m.length?mt.length?'hl':'dim':''} s-${s||''}">${+d.slice(8)}</u>`}}return h+'</div>'}
 function dash(){const pend=all().filter(x=>S.rec[x.id]?.s=='R'&&!S.rec[x.id].to);
-return`<header><h1>Attendance</h1></header>`+(pend.length?`<div class="card warn"><b>Pending reschedules</b>${pend.map(x=>`<div class=ln onclick="op('${x.id}',1)"><span>${x.c} · ${fd(x.date)}</span><u>Set date</u></div>`).join('')}</div>`:'')+
-taken().sort().map(c=>{const r=stat(c),p=r.p,cl=p==null?'':p<60?'bad':p>=90?'ok':'';
+const card=c=>{const r=stat(c),p=r.p,cl=p==null?'':p<60?'bad':p>=90?'ok':'',th=c%2==1,f=ft[c]||'';
 return`<div class="card cc ${cl}" onclick="open_[${c}]=!open_[${c}];render()"><div class=top><div><b>${c}</b><small>${C[c][0]}</small></div><div class=pc>${p==null?'—':p.toFixed(0)+'%'}</div></div><div class=bar><i style="width:${p||0}%"></i><s style="left:60%"></s><s style="left:90%"></s></div>
 <small>${r.a+r.ca}/${r.h+r.ch} attended${r.ch?` · CT ${r.ca}/${r.ch}`:''} · ${p==null?'no data yet':p<60?'Incomplete – not eligible for finals':p>=90?'30 attendance marks':'Eligible to sit'}</small>
-${open_[c]?`<div onclick="event.stopPropagation()">${Object.entries(r.T).map(([t,g])=>`<div class=ln><span>${T[t]||t}</span><b>${(g.a/g.h*100).toFixed(0)}% <small style="display:inline">${g.a}/${g.h}</small></b></div>`).join('')||'<small style="margin-top:8px">Teacher split appears once you mark classes.</small>'}${cal(c)}</div>`:''}</div>`}).join('')}
+${open_[c]?`<div onclick="event.stopPropagation()">${th?Object.entries(r.T).map(([t,g])=>`<div class="ln ${f==t?'on':''}" onclick="ft[${c}]=ft[${c}]=='${t}'?'':'${t}';render()"><span>${T[t]||t}</span><b>${(g.a/g.h*100).toFixed(0)}% <small style="display:inline">${g.a}/${g.h}</small></b></div>`).join('')||'<small style="margin-top:8px">Teacher split appears once you mark classes.</small>':''}${f?`<small style="margin-top:6px">Showing only ${T[f]||f}'s classes · tap the name again to clear</small>`:''}${cal(c,f)}</div>`:''}</div>`};
+const co=taken().sort();
+return`<header><h1>Attendance</h1></header>`+(pend.length?`<div class="card warn"><b>Pending reschedules</b>${pend.map(x=>`<div class=ln onclick="op('${x.id}',1)"><span>${x.c} · ${fd(x.date)}</span><u>Set date</u></div>`).join('')}</div>`:'')+'<h3>Theory</h3>'+co.filter(c=>c%2==1).map(card).join('')+'<hr><h3>Sessional</h3>'+co.filter(c=>c%2==0).map(card).join('')}
 function tests(){const ts=all().filter(x=>x.k=='t').sort((a,b)=>a.date<b.date?-1:1),sm=taken().map(c=>[c,ctM(c)]).filter(a=>a[1].length);
 return`<header><h1>Class Tests</h1></header><small>Uses expected marks until you enter the real ones.</small>`+sm.map(([c,m])=>`<div class=card><b>${c}</b> <small style="display:inline">${C[c][0]}</small>${m.map(([t,v,md,n])=>`<div class=ln><span>${T[t]||t}<small>${n} CT</small></span><b>${v.toFixed(1)}/30</b>${n>1?`<u onclick="mm('${c+t}')">${md=='avg'?'Average':'Best + ½'}</u>`:''}</div>`).join('')}</div>`).join('')+
 (ts.map(x=>{const q=S.rec[x.id]||{};return`<div class=card><div class=top onclick="op('${x.id}')"><div><b>${x.c}</b><small>${fd(x.date)}</small></div>${chip(x)}</div>${q.s=='A'?`<div class=ln><span>Expected ${q.exp??'–'} / ${q.tot??'–'}</span><span>Got <input type=number step=any value="${q.got??''}" onchange="sg('${x.id}',this.value)"></span></div>`:''}</div>`}).join('')||'<p class=mu style="margin-top:20px">No tests yet — tap ＋ to add one.</p>')}
@@ -120,7 +129,7 @@ return`<h1>${S.ok?'Settings':'Welcome'}</h1><small>Pick your courses once. Your 
 <label>Classes start</label>${di('st',S.start)}${S.ok?`<label>Semester length (weeks)</label><input type=number id=wk value=${S.weeks} min=10 max=20>`:''}</div>
 <div class=card><b>0.75-credit lab weeks</b>${['4200','4204','4206','4216'].map(c=>`<label>${c} ${c>4205?'(only if you took it)':''}</label>${sel('p'+c,P,S.pat[c]||'odd')}`).join('')}</div>
 <div class=card><label><input type=checkbox id=tu ${S.tui?'checked':''}>I have a tuition</label><label>Classes that make one month</label><input type=number id=tn value=${S.n}></div>
-<button class=pri onclick=fin()>Save</button>${S.ok?'<button class=gh onclick="ed=0;render()">Cancel</button>':''}`}
+<div class=card><b>Backup</b><small>Copy your data before reinstalling or switching phones. Paste it back here to restore.</small><textarea id=bk rows=3></textarea><div class=two><button class=gh onclick=bkOut()>Copy backup</button><button class=gh onclick=bkIn()>Restore</button></div></div><button class=pri onclick=fin()>Save</button><small style="text-align:center;margin-top:14px">Build ${BUILD.startsWith('__')?'dev':BUILD}</small>${S.ok?'<button class=gh onclick="ed=0;render()">Cancel</button>':''}`}
 // slot picker (add + reschedule): tap a period, tap another in the same day to extend, or set a custom time
 const newQ=(base,len)=>({w:add(base,-dow(base)),len,cust:0});
 function picker(){const q=sh.q,a=q.a;return`<div class=nv><button onclick="pw(-7)">‹</button><button style="flex:3">Week of ${fd(q.w)}</button><button onclick="pw(7)">›</button></div>${tt(q.w,1)}
@@ -132,11 +141,12 @@ function pcell(d,p){const q=sh.q;if(q.d==d&&p<q.a)q.a=p;else if(q.d==d&&q.d)q.b=
 function slotOf(){const q=sh.q;if(!q.d){alert('Tap a period first.');return}if(!q.cust)return{date:q.d,p:q.a,l:q.b-q.a+1};
 if(!(q.cs<q.ce&&q.cs>=ST[0]&&q.ce<=EN[8])){alert('Use a valid time between 08:00 and 17:00.');return}
 let p=EN.findIndex(e=>e>q.cs)+1,e=ST.map((s,i)=>s<q.ce?i+1:0).reduce((a,b)=>Math.max(a,b));return{date:q.d,p,l:Math.max(e-p+1,1),cs:q.cs,ce:q.ce}}
-function sheet(){let h='<div class=ov onclick="if(event.target==this){sh=null;render()}"><div class=sh>';
-if(sh.add)h+=sh.step==1?`<h2>Add</h2><div class=seg>${[['c','Class'],['l','Lab'],['t','Class test']].map(([k,l])=>`<button class="${sh.k==k?'on':''}" onclick="sh.k='${k}';render()">${l}</button>`).join('')}</div><label>Course</label>${sel('ac',taken().sort().map(c=>[c,c+' · '+C[c][0]]),sh.c).replace('<select','<select onchange="sh.c=this.value"')}<button class=pri onclick="sh.step=2;sh.q=newQ(vd,sh.k=='l'?3:1);render()">Next · pick time</button>`
+function sheet(){let h='<div class=ov onclick="if(event.target==this){sh=null;inf=null;render()}"><div class=sh>';
+if(sh.peek)h+=peekHtml();else if(sh.add)h+=sh.step==1?`<h2>Add</h2><div class=seg>${[['c','Class'],['l','Lab'],['t','Class test']].map(([k,l])=>`<button class="${sh.k==k?'on':''}" onclick="sh.k='${k}';render()">${l}</button>`).join('')}</div><label>Course</label>${sel('ac',taken().sort().map(c=>[c,c+' · '+C[c][0]]),sh.c).replace('<select','<select onchange="sh.c=this.value"')}<button class=pri onclick="sh.step=2;sh.q=newQ(vd,sh.k=='l'?3:1);render()">Next · pick time</button>`
 :`<button class=gh style="margin:0 0 6px;text-align:left" onclick="sh.step=1;render()">‹ Back</button><h2>${sh.c} · ${LBL[sh.k]}</h2>${picker()}<button class=pri onclick=addX()>Add</button>`;
 else{const x=find(sh.id),q=S.rec[sh.id]||{},tc=C[x.c][2];h+=`<small>${x.c} · ${LBL[x.k]} · ${fd(x.date)} · ${tm(x)}</small><h2>${C[x.c][0]}</h2>`;
 if(sh.step=='main')h+=`<div class=g4>${['A','X','C','R'].map(s=>`<button class="big s-${s} ${q.s==s?'on':''}" onclick="mk('${s}')">${SL[s]}</button>`).join('')}</div>`;
+if(sh.step=='main')h+=(q.s?'<button class=gh onclick=clr()>Clear mark</button>':'')+(/^[er]/.test(x.id)?'<button class=gh style="color:var(--bad)" onclick=delX()>Delete this session</button>':'');
 if(sh.step=='tc')h+=`<label>Who took the class?</label>${tc.map(t=>`<button class=tb onclick="pk('${t}')">${T[t]}</button>`).join('')}<button class=tb onclick="pk(prompt('Teacher full name')||'')">Someone else…</button><button class=gh onclick="pk('')">Skip</button>`;
 if(sh.step=='ct')h+=`<label>Teacher</label>${sel('ctt',tc.map(t=>[t,T[t]]),'')}<label>Expected marks</label><input type=number step=any id=ce><label>Total marks of the CT</label><input type=number step=any id=cm><button class=pri onclick=svCT()>Save</button>`;
 if(sh.step=='res')h+=`${picker()}<button class=pri onclick=svRes()>Confirm new time</button><button class=gh onclick="sh=null;render()">Decide later (stays pending)</button>`}
@@ -145,19 +155,40 @@ function nav(){const t=[['🏠','Home'],['📊','Stats'],['📝','Tests']];S.tui
 function render(){$('#app').innerHTML=!S.ok||ed?setup():[home,dash,tests,tui][tab]()+nav()+(sh?sheet():'')}
 const op=(id,r)=>{sh={id,step:r?'res':'main'};if(r)sh.q=newQ(find(id).date,find(id).l);render()};
 function mk(s){const q=S.rec[sh.id]=S.rec[sh.id]||{},x=find(sh.id);if(q.to){S.ex=S.ex.filter(e=>e.id!=q.to);delete q.to}q.s=s;
-sh.step=s=='R'?'res':s=='C'?0:x.k=='t'?(s=='A'?'ct':0):C[x.c][2].length?'tc':0;if(s=='R')sh.q=newQ(x.date,x.l);if(!sh.step)sh=null;save();render()}
-function pk(t){if(t)S.rec[sh.id].t=t;sh=null;save();render()}
+sh.step=s=='R'?'res':s=='C'?0:x.k=='t'?(s=='A'?'ct':0):x.k=='l'?0:C[x.c][2].length?'tc':0;if(s=='R')sh.q=newQ(x.date,x.l);if(!sh.step)sh=null;save();render()}
+function pk(t){if(t)S.rec[sh.id].t=t.replace(/['"<>\\]/g,'');sh=null;save();render()}
 function svCT(){const q=S.rec[sh.id],e=$('#ce').value,m=+$('#cm').value;if(!(m>0)||+e>m||+e<0)return alert('Enter a total, and expected marks within it.');q.t=$('#ctt').value;q.tot=m;if(e!=='')q.exp=+e;sh=null;save();render()}
 function svRes(){const s=slotOf();if(!s)return;const q=S.rec[sh.id],x=find(sh.id),id='r'+Date.now();S.ex.push({id,date:s.date,p:s.p,l:s.l,c:x.c,k:x.k,...(s.cs&&{cs:s.cs,ce:s.ce})});q.to=id;q.s='R';sh=null;save();render()}
 function addX(){const s=slotOf();if(!s)return;S.ex.push({id:'e'+Date.now(),date:s.date,p:s.p,l:s.l,c:sh.c,k:sh.k,...(s.cs&&{cs:s.cs,ce:s.ce})});vd=s.date;tab=0;sh=null;save();render()}
 const sg=(id,v)=>{v===''?delete S.rec[id].got:S.rec[id].got=+v;save();render()},mm=k=>{S.mode[k]=S.mode[k]=='best'?'avg':'best';save();render()};
 const addT=()=>{const d=pd($('#td').value);if(!d)return alert('Enter the date as dd/mm/yyyy.');S.tl.push(d);save();render()},delT=d=>{S.tl.splice(S.tl.indexOf(d),1);save();render()};
-function fin(){const d=pd($('#st').value);if(!d)return alert('Enter the start date as dd/mm/yyyy.');S.start=d;S.sec=$('#sec').value;S.opt=[0,1,2].map(i=>$('#o'+i).value);if($('#wk'))S.weeks=+$('#wk').value||14;['4200','4204','4206','4216'].forEach(c=>S.pat[c]=$('#p'+c).value);S.tui=$('#tu').checked?1:0;S.n=+$('#tn').value||14;S.ok=1;ed=0;tab=0;vd=iso(new Date());save();render()}
+function fin(){const d=pd($('#st').value);if(!d)return alert('Enter the start date as dd/mm/yyyy.');const ns=$('#sec').value,no=[0,1,2].map(i=>$('#o'+i).value);if(ns!=S.sec||no.join()!=S.opt.join())S.rt=null;S.start=d;S.sec=ns;S.opt=no;if($('#wk'))S.weeks=+$('#wk').value||14;['4200','4204','4206','4216'].forEach(c=>S.pat[c]=$('#p'+c).value);S.tui=$('#tu').checked?1:0;S.n=+$('#tn').value||14;S.ok=1;ed=0;tab=0;vd=iso(new Date());save();render()}
 // local notifications (native only): 8pm "tomorrow" + 1h before the day's first class. Rescheduled on every save/open.
 async function notif(){const L=window.Capacitor?.Plugins?.LocalNotifications;if(!L||!S.ok)return;try{await L.requestPermissions();const p=await L.getPending();if(p.notifications.length)await L.cancel(p);
 const t=iso(new Date()),ns=[],at=(d,hm,title,body,id)=>{const w=new Date(d+'T'+hm);if(w>new Date())ns.push({id,title,body,schedule:{at:w,allowWhileIdle:true}})};
 for(let i=0;i<8;i++){const d=add(t,i),it=items(d).filter(x=>!'CR'.includes(S.rec[x.id]?.s||'-'));if(!it.length)continue;const f=st(it[0]),[h,m]=f.split(':'),b=it.map(x=>`${st(x)} ${x.c} ${LBL[x.k]}`).join(' · ');
 at(add(d,-1),'20:00','Tomorrow: '+it.length+' session(s)',b,i*2+1);at(d,String(h-1).padStart(2,'0')+':'+m,'Starts in 1 hour ('+f+')',b,i*2+2)}
 await L.schedule({notifications:ns})}catch(e){}}
+const peekHtml=()=>{const t=iso(new Date());return`<h2>Compare routines</h2><small>See anyone's weekly routine. Your own isn't changed.</small>${S.pre?.length?`<div class=chips style="margin-top:10px">${S.pre.map((p,i)=>`<span class="chp ${p.sec==sh.sec&&p.opt.join()==sh.opt.join()?'on':''}"><b onclick=usePre(${i})>${p.n}</b><u onclick=delPre(${i})>✕</u></span>`).join('')}</div>`:''}<label>Section</label>`+sel('ps',[['A','Section A'],['B','Section B']],sh.sec).replace('<select','<select onchange="sh.sec=this.value;inf=null;render()"')+PAIR.map((p,i)=>`<label>Optional ${['II','III','IV'][i]}</label>`+sel('po'+i,p.map(c=>[c,c+' · '+C[c][0]]),sh.opt[i]).replace('<select',`<select onchange="sh.opt[${i}]=this.value;inf=null;render()"`)).join('')+`<div style="margin-top:14px">${withCfg(sh,()=>tt(add(t,-dow(t))))}</div>${INF[inf]?panel(INF[inf],1):'<small style="text-align:center;margin-top:8px">Tap a class for details</small>'}<div class=two style="margin-top:14px"><input type=text id=pn placeholder="Save as… (e.g. Rafi, Sec B)"><button class=pri style="margin:0;width:auto;padding:0 20px" onclick=savePre()>Save</button></div>`};
+const usePre=i=>{const p=S.pre[i];sh.sec=p.sec;sh.opt=[...p.opt];inf=null;render()},delPre=i=>{S.pre.splice(i,1);save();render()},savePre=()=>{const n=$('#pn').value.trim().replace(/['"<>\\]/g,'');if(!n)return alert('Give it a name first.');(S.pre=S.pre||[]).push({n,sec:sh.sec,opt:[...sh.opt]});save();render()};
+function clr(){const q=S.rec[sh.id];if(q?.to)S.ex=S.ex.filter(e=>e.id!=q.to);delete S.rec[sh.id];sh=null;save();render()}
+function delX(){const id=sh.id;S.ex=S.ex.filter(e=>e.id!=id);delete S.rec[id];Object.values(S.rec).forEach(q=>{if(q.to==id)delete q.to});sh=null;save();render()}
+const bkOut=()=>{const t=JSON.stringify(S),a=$('#bk');a.value=t;a.select();navigator.clipboard?.writeText(t).then(()=>alert('Backup copied. Paste it somewhere safe.'),()=>alert('Long-press the box to copy it.'))};
+const bkIn=()=>{try{const o=JSON.parse($('#bk').value);if(!o.rec||!o.start)throw 0;S=o;ed=0;tab=0;ap();save();render()}catch(e){alert('Paste a valid backup first.')}};
+function mv(k,nd,np,od){const s=S.rt[k],f=add(od,-dow(od)),ok=od+'_'+s.p+'_'+s.c,nk=nd+'_'+np+'_'+s.c,d=dow(nd);
+if(s.from>=f)Object.assign(s,{d,p:np});else{s.to=f;const n={...s,d,p:np,from:f};delete n.to;S.rt.push(n)}
+if(S.rec[ok]&&!S.rec[nk]){S.rec[nk]=S.rec[ok];delete S.rec[ok]}save();render()}
+// drag a class to a free slot (pointer events, works with touch)
+let dg=null;
+document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.k.drag');if(!el)return;const r=el.getBoundingClientRect(),l=+el.dataset.l;dg={el,sk:+el.dataset.sk,l,p:+el.dataset.p,date:el.dataset.date,off:Math.min(l-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*l))),x:e.clientX,y:e.clientY,t:null,mv:0}});
+document.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(Math.abs(dx)+Math.abs(dy)>6)dg.mv=1;if(!dg.mv)return;Object.assign(dg.el.style,{transform:`translate(${dx}px,${dy}px)`,zIndex:9,opacity:.75});
+document.querySelectorAll('.tgt').forEach(n=>n.classList.remove('tgt'));dg.t=null;
+const c=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.classList&&n.classList.contains('e'));if(!c)return;
+const nd=c.dataset.d,np=+c.dataset.p-dg.off;
+if(np<1||np+dg.l-1>9||(nd==dg.date&&np==dg.p)||items(nd,1).some(x=>x.sk!==dg.sk&&!(np+dg.l-1<x.p||np>x.p+x.l-1)))return;
+dg.t={nd,np};document.querySelectorAll(`.e[data-d="${nd}"]`).forEach(n=>{const p=+n.dataset.p;if(p>=np&&p<np+dg.l)n.classList.add('tgt')})});
+document.addEventListener('pointerup',()=>{if(!dg)return;const g=dg;dg=null;if(g.mv&&g.t)mv(g.sk,g.t.nd,g.t.np,g.date);else render()});
+document.addEventListener('pointercancel',()=>{dg=null;render()});
+if('serviceWorker' in navigator&&location.protocol=='https:'&&location.hostname!='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 ap();render();notif();document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();notif()}});setInterval(()=>!sh&&!ed&&tab==0&&S.ok&&render(),6e4);
 </script></body></html>
