@@ -188,7 +188,7 @@ const nd=c.dataset.d,np=+c.dataset.p-dg.off;
 if(np<1||np+dg.l-1>9||(nd==dg.date&&np==dg.p)||items(nd,1).some(x=>x.sk!==dg.sk&&!(np+dg.l-1<x.p||np>x.p+x.l-1)))return;
 dg.t={nd,np};document.querySelectorAll(`.e[data-d="${nd}"]`).forEach(n=>{const p=+n.dataset.p;if(p>=np&&p<np+dg.l)n.classList.add('tgt')})});
 document.addEventListener('pointerup',()=>{if(!dg)return;const g=dg;dg=null;if(g.mv&&g.t)mv(g.sk,g.t.nd,g.t.np,g.date);else render()});
-document.addEventListener('pointercancel',()=>{dg=null;render()});
+document.addEventListener('pointercancel',()=>{if(dg){dg=null;render()}});
 if('serviceWorker' in navigator&&location.protocol=='https:'&&location.hostname!='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
-ap();render();notif();document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();notif()}});setInterval(()=>!sh&&!ed&&tab==0&&S.ok&&render(),6e4);
+ap();render();notif();document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(S.ok&&!ed)render();notif()}});setInterval(()=>!sh&&!ed&&tab==0&&S.ok&&render(),6e4);
 </script></body></html>
